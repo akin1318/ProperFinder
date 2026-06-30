@@ -1,0 +1,218 @@
+<?php require_once 'config/database.php'; ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - ProperFinder</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #f5f5f5; }
+        h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+        
+        /* Hero Section */
+        .hero-section {
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            margin-top: 0;
+            padding-top: 100px;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 100%);
+        }
+        .hero-content { position: relative; z-index: 2; }
+        
+        /* Navbar */
+        .navbar { background: transparent; padding: 20px 0; transition: all 0.3s ease; }
+        .navbar.scrolled { background: rgba(0, 0, 0, 0.9) !important; padding: 12px 0 !important; backdrop-filter: blur(10px); }
+        .navbar-brand, .nav-link { color: white !important; }
+        .nav-link:hover { color: #4361ee !important; transform: translateY(-2px); }
+        .nav-link.active { color: #4361ee !important; font-weight: 600; }
+        
+        /* Cards */
+        .about-card { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); margin-bottom: 30px; transition: transform 0.3s ease; }
+        .about-card:hover { transform: translateY(-5px); }
+        
+        /* Footer */
+        footer { background: #2d3748; color: white; padding: 20px 0; margin-top: 40px; }
+        
+        /* Main content */
+        .main-content { margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+<!-- Transparent Navigation Bar -->
+<nav class="navbar navbar-expand-lg fixed-top" style="background: transparent; padding: 15px 0; transition: all 0.3s ease; z-index: 1000;">
+    <div class="container">
+        <!-- Logo -->
+        <a class="navbar-brand fw-bold text-white" href="index.php" style="font-size: 1.5rem;">
+            <i class="fas fa-home"></i> ProperFinder
+           
+        </a>
+        
+        <!-- Mobile Toggle Button -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="border: 1px solid white;">
+            <span class="navbar-toggler-icon" style="filter: brightness(0) invert(1);"></span>
+        </button>
+        
+        <!-- Navbar Links -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link text-white fw-semibold <?= basename($_SERVER['PHP_SELF']) == 'index.php' ? 'active' : '' ?>" href="index.php" style="padding: 8px 20px; margin: 0 5px; border-radius: 30px;">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white fw-semibold <?= basename($_SERVER['PHP_SELF']) == 'about.php' ? 'active' : '' ?>" href="about.php" style="padding: 8px 20px; margin: 0 5px; border-radius: 30px;">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white fw-semibold <?= basename($_SERVER['PHP_SELF']) == 'services.php' ? 'active' : '' ?>" href="services.php" style="padding: 8px 20px; margin: 0 5px; border-radius: 30px;">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white fw-semibold <?= basename($_SERVER['PHP_SELF']) == 'contact.php' ? 'active' : '' ?>" href="contact.php" style="padding: 8px 20px; margin: 0 5px; border-radius: 30px;">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Add this CSS for navbar transition on scroll -->
+<style>
+    .navbar {
+        transition: all 0.3s ease;
+    }
+    .navbar.scrolled {
+        background: rgba(0, 0, 0, 0.9) !important;
+        padding: 10px 0 !important;
+        backdrop-filter: blur(10px);
+    }
+    .navbar-nav .nav-link {
+        position: relative;
+        transition: all 0.3s ease;
+    }
+    .navbar-nav .nav-link:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #4361ee !important;
+        transform: translateY(-2px);
+    }
+    .navbar-nav .nav-link.active {
+        background: rgba(67, 97, 238, 0.2);
+        color: #4361ee !important;
+        font-weight: 600;
+    }
+    /* Add spacing to hero to prevent navbar overlap */
+    .hero-section {
+        padding-top: 100px !important;
+    }
+    @media (max-width: 992px) {
+        .navbar-collapse {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 15px;
+        }
+        .navbar-nav .nav-link {
+            text-align: center;
+            padding: 10px !important;
+        }
+    }
+</style>
+
+<script>
+// Change navbar background on scroll
+window.addEventListener('scroll', function() {
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+});
+</script>
+
+<!-- Hero Section -->
+<div class="hero-section" style="background-image: url('uploads/ho.jpg'); background-size: cover; background-position: center;">
+    <div class="container hero-content text-center">
+        <h1 class="display-4 fw-bold text-white">About <span style="color: #4361ee;">ProperFinder</span></h1>
+        <p class="lead text-white">Connecting students with the best properties near their university</p>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="container main-content">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="about-card">
+                <h3><i class="fas fa-bullseye text-primary"></i> Our Mission</h3>
+                <p>To make hostel and apartment hunting easy, transparent, and accessible for every student. We believe finding a place to stay should be simple and stress-free.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="about-card">
+                <h3><i class="fas fa-eye text-primary"></i> Our Vision</h3>
+                <p>To become the leading platform for student accommodation, connecting thousands of students with quality hostels and apartments across the country.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="about-card">
+        <h3><i class="fas fa-check-circle text-primary"></i> Why Choose Us</h3>
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="text-center">
+                    <i class="fas fa-user-friends fa-2x text-primary"></i>
+                    <h5 class="mt-2">No Login Required</h5>
+                    <p>Students can search and request visits without creating an account</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <i class="fas fa-building fa-2x text-primary"></i>
+                    <h5 class="mt-2">Verified Properties</h5>
+                    <p>All hostels and apartments are verified by our admin team</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <i class="fas fa-star fa-2x text-primary"></i>
+                    <h5 class="mt-2">Real Reviews</h5>
+                    <p>Read authentic reviews from students who have stayed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container text-center">
+        <p>&copy; <?= date('Y') ?> ProperFinder. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+// Change navbar background on scroll
+window.addEventListener('scroll', function() {
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
